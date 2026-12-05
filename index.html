@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>الیار وب | طراحی سایت که می‌فروشد</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f7ff;--surface:#fff;--ink:#07163a;--muted:#55678c;--line:#d6e2fa;--blue:#1d5bd8;--cyan:#06cfe8;--grad:linear-gradient(135deg,#1d4fd8,#06cfe8);--navy:#040c24;--navy2:#0a1a4a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#050d26;--surface:#0b1a46;--ink:#eaf1ff;--muted:#9fb3dd;--line:#1b3470}}
+:root[data-theme="dark"]{--bg:#050d26;--surface:#0b1a46;--ink:#eaf1ff;--muted:#9fb3dd;--line:#1b3470}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Vazirmatn,Tahoma,sans-serif;line-height:1.9;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+.wrap{max-width:1120px;margin:auto;padding:0 20px}
+.gt{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:rgba(4,12,36,.88);backdrop-filter:blur(12px);border-bottom:1px solid #16316d;color:#fff}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:22px;direction:ltr}
+.brand svg{width:30px;height:36px}
+.nav nav{display:flex;gap:24px;font-size:14px;color:#b8cbf5}
+.nav nav a:hover{color:#fff}
+.btn{display:inline-block;background:var(--grad);color:#fff;padding:11px 24px;border-radius:12px;font-weight:800;font-size:15px;border:0;cursor:pointer;font-family:inherit;box-shadow:0 8px 28px -8px #06cfe8aa;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:transparent;border:1.5px solid #3a5fb8;box-shadow:none}
+/* hero */
+.hero{background:radial-gradient(900px 500px at 20% 10%,#12439f55,transparent 60%),radial-gradient(700px 500px at 90% 90%,#06cfe833,transparent 60%),var(--navy);color:#fff;padding:70px 0 90px;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:30px;align-items:center}
+.pill{display:inline-block;border:1px solid #2a4ea8;background:#0d2260;color:#9fe9f5;border-radius:30px;padding:3px 16px;font-size:13px;margin-bottom:16px}
+.hero h1{font-size:clamp(36px,6.4vw,70px);line-height:1.3;margin:0 0 18px;font-weight:900}
+.hero p{font-size:18px;color:#bdd0fa;max-width:520px;margin:0 0 30px}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.stats{display:flex;gap:30px;margin-top:44px;flex-wrap:wrap}
+.stats strong{display:block;font-size:28px;font-weight:900}
+.stats span{font-size:13px;color:#8fa9e6}
+.stage{position:relative;display:grid;place-items:center;min-height:380px}
+.stage::before{content:"";position:absolute;width:340px;height:340px;border-radius:50%;background:var(--grad);filter:blur(80px);opacity:.45}
+.ring{position:absolute;border:1px dashed #2d56b8;border-radius:50%}
+.r1{width:310px;height:310px}.r2{width:400px;height:400px;opacity:.5}
+.logo-big{width:230px;position:relative;animation:float 5s ease-in-out infinite;filter:drop-shadow(0 20px 40px #06cfe855)}
+.cur{animation:click 5s ease-in-out infinite;transform-origin:130px 160px}
+@keyframes float{50%{transform:translateY(-14px)}}
+@keyframes click{0%,60%,100%{transform:translate(0,0)}70%{transform:translate(-8px,-8px) scale(.92)}80%{transform:translate(0,0)}}
+.chip{position:absolute;background:#0c2166e6;border:1px solid #2a4ea8;border-radius:12px;padding:6px 14px;font-size:13px;font-weight:700;backdrop-filter:blur(6px)}
+.c1{top:30px;right:4px}.c2{bottom:70px;left:0}.c3{top:150px;left:-6px}
+/* sections */
+section{padding:78px 0}
+h2{font-size:clamp(27px,4vw,40px);margin:0 0 8px;font-weight:900}
+.sub{color:var(--muted);margin:0 0 40px;max-width:560px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:24px;position:relative;overflow:hidden}
+.card::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:var(--grad)}
+.card h3{margin:6px 0;font-size:18px}
+.card p{margin:0;color:var(--muted);font-size:14px}
+/* plans */
+.plans-sec{background:var(--navy);color:#fff}
+.plans-sec .sub{color:#9fb3dd}
+.finder{display:flex;gap:10px;flex-wrap:wrap;margin:-14px 0 34px;align-items:center}
+.finder span{color:#9fe9f5;font-size:14px}
+.finder button{background:#0c2166;color:#fff;border:1px solid #2a4ea8;border-radius:30px;padding:6px 18px;font-family:inherit;font-size:14px;cursor:pointer}
+.finder button.on{background:var(--grad);border-color:transparent}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:18px}
+.plan{background:linear-gradient(180deg,#0c1f55,#081541);border:1px solid #1b3a85;border-radius:20px;padding:28px 24px;display:flex;flex-direction:column;transition:.3s}
+.plan.hl{border-color:var(--cyan);box-shadow:0 0 0 1px var(--cyan),0 20px 60px -20px #06cfe8;transform:translateY(-8px)}
+.badge{align-self:flex-start;background:var(--grad);border-radius:20px;padding:0 12px;font-size:12px;font-weight:800;margin-bottom:6px}
+.plan h3{margin:0;font-size:24px}
+.price{font-size:27px;font-weight:900;margin:12px 0 0}
+.price small{display:block;font-size:13px;font-weight:400;color:#8fa9e6}
+.plan ul{list-style:none;padding:0;margin:18px 0 24px;flex:1;font-size:14px;color:#cfdcff}
+.plan li{padding:6px 0;border-bottom:1px solid #16316d}
+.plan li::before{content:"✓ ";color:var(--cyan);font-weight:900}
+.plan .btn{text-align:center}
+/* steps */
+.steps{counter-reset:s}
+.steps .card::after{counter-increment:s;content:counter(s);position:absolute;left:16px;top:14px;font-size:40px;font-weight:900;opacity:.12}
+/* faq */
+details{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 20px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:800}
+details p{margin:8px 0 0;color:var(--muted);font-size:14px}
+/* contact */
+.contact-sec{background:var(--surface);border-top:1px solid var(--line)}
+.contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.contact a{display:flex;align-items:center;gap:14px;background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:18px;transition:.2s}
+.contact a:hover{border-color:var(--cyan);transform:translateY(-3px)}
+.ic{width:48px;height:48px;border-radius:14px;background:var(--grad);display:grid;place-items:center;flex:none}
+.ic svg{width:24px;height:24px;fill:#fff}
+.contact small{display:block;color:var(--muted);font-size:13px}
+.contact b{direction:ltr;display:inline-block;font-size:17px}
+footer{background:var(--navy);color:#8fa9e6;text-align:center;padding:26px 0;font-size:14px}
+
+.cartbtn{background:#0c2166;color:#fff;border:1px solid #2a4ea8;border-radius:12px;padding:9px 18px;font-family:inherit;font-size:15px;font-weight:800;cursor:pointer}
+.cartbtn b{background:var(--grad);border-radius:20px;padding:0 9px;margin-right:4px}
+.ov{position:fixed;inset:0;z-index:50;background:rgba(2,8,28,.7);backdrop-filter:blur(4px);display:none;justify-content:flex-start}
+.ov.open{display:flex}
+.pn{background:var(--bg);color:var(--ink);width:min(440px,100%);height:100%;overflow:auto;padding:22px 20px calc(24px + env(safe-area-inset-bottom,0px));border-left:1px solid var(--line)}
+.pn.wide{width:min(900px,100%)}
+.pn h3{margin:0 0 14px;font-size:22px;display:flex;justify-content:space-between;align-items:center}
+.x{background:none;border:0;color:var(--muted);font-size:26px;cursor:pointer;line-height:1}
+.it{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px}
+.it small{color:var(--muted);display:block}
+.tot{display:flex;justify-content:space-between;font-weight:900;margin:14px 0;font-size:17px}
+.fld{display:block;margin-bottom:12px;font-size:14px;font-weight:600}
+.fld input,.fld textarea,.fld select{width:100%;margin-top:4px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-family:inherit;font-size:15px}
+.btn.w{width:100%;text-align:center}
+.lnk{background:none;border:0;color:var(--blue);cursor:pointer;font-family:inherit;font-size:13px;padding:0}
+.note{font-size:13px;color:var(--muted);background:var(--surface);border:1px dashed var(--line);border-radius:10px;padding:10px 12px;margin:10px 0}
+.ok{font-size:44px;text-align:center}
+.od{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px;font-size:14px}
+.od .h{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-weight:800;margin-bottom:6px}
+.od .ac{display:flex;gap:10px;align-items:center;margin-top:8px;flex-wrap:wrap}
+.od select{padding:4px 8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-family:inherit}
+.fl{margin-top:10px}
+.fl a{font-size:13px;color:var(--muted)}
+.empty{color:var(--muted);text-align:center;padding:30px 0}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr}.stage{min-height:320px;order:-1}.nav nav{display:none}.plan.hl{transform:none}.c3{display:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1d4fd8"/><stop offset="1" stop-color="#06cfe8"/></linearGradient>
+<symbol id="logo" viewBox="0 0 200 230"><path d="M63 80V58a37 37 0 0 1 74 0v22" fill="none" stroke="url(#g)" stroke-width="19"/><rect x="26" y="78" width="148" height="140" rx="42" fill="url(#g)"/><rect x="50" y="100" width="100" height="92" rx="14" fill="none" stroke="#fff" stroke-width="8"/><path d="M50 124h100" stroke="#fff" stroke-width="7"/><circle cx="66" cy="112" r="4.5" fill="#fff"/><circle cx="80" cy="112" r="4.5" fill="#fff"/><circle cx="94" cy="112" r="4.5" fill="#fff"/><g class="cur"><path d="M117 150l0 38 10-9 9 17 11-5-9-16 14-2z" fill="#fff" stroke="#1d4fd8" stroke-width="6" stroke-linejoin="round"/></g></symbol></defs></svg>
+
+<header><div class="wrap nav">
+<a class="brand" href="#top"><svg viewBox="0 0 200 230"><use href="#logo"/></svg><span>elyar<span class="gt">web</span></span></a>
+<nav><a href="#services">خدمات</a><a href="#plans">پلن‌ها</a><a href="#process">مراحل کار</a><a href="#faq">سوالات</a><a href="#contact">تماس</a></nav>
+<button class="cartbtn" id="cartBtn" aria-label="سبد خرید">🛒 سبد <b id="cnt">0</b></button>
+</div></header>
+
+<main id="top">
+<div class="hero"><div class="wrap">
+<div>
+<span class="pill">طراحی سایت و فروشگاه آنلاین</span>
+<h1>سایتی که برند شما را <span class="gt">امن، سریع و فروش‌محور</span> می‌کند</h1>
+<p>الیار وب سایت‌های اختصاصی، با سرعت بالا و سئوی اصولی می‌سازد تا بازدیدکننده‌ها مشتری شوند.</p>
+<div class="row"><a class="btn" href="#plans">مشاهده پلن‌ها</a><a class="btn ghost" href="#contact">تماس با ما</a></div>
+<div class="stats"><div><strong class="gt">۴ پلن</strong><span>از ۵ تا ۱۵۰ میلیون</span></div><div><strong class="gt">SSL</strong><span>امنیت در همه پروژه‌ها</span></div><div><strong class="gt">۲۴/۷</strong><span>سایت همیشه آنلاین</span></div></div>
+</div>
+<div class="stage">
+<div class="ring r2"></div><div class="ring r1"></div>
+<svg class="logo-big" viewBox="0 0 200 230" role="img" aria-label="لوگوی elyarweb"><use href="#logo"/></svg>
+<span class="chip c1">⚡ سرعت بالا</span><span class="chip c2">🔒 امنیت کامل</span><span class="chip c3">📈 رشد فروش</span>
+</div>
+</div></div>
+
+<section id="services"><div class="wrap">
+<h2>هر چه برای آنلاین شدن لازم دارید</h2><p class="sub">از طراحی تا تحویل، همه چیز یک‌جا و بدون دردسر.</p>
+<div class="grid">
+<div class="card"><h3>طراحی اختصاصی</h3><p>ظاهر سایت مطابق هویت برند شما ساخته می‌شود، نه قالب تکراری.</p></div>
+<div class="card"><h3>فروشگاه آنلاین</h3><p>سبد خرید، درگاه پرداخت و مدیریت سفارش‌ها در یک پنل ساده.</p></div>
+<div class="card"><h3>سئو و سرعت</h3><p>ساختار مناسب گوگل و بارگذاری سریع، حتی با اینترنت ضعیف.</p></div>
+<div class="card"><h3>امنیت و پشتیبانی</h3><p>گواهی SSL، پشتیبان‌گیری و پاسخ‌گویی سریع بعد از تحویل.</p></div>
+</div></div></section>
+
+<section id="plans" class="plans-sec"><div class="wrap">
+<h2>پلن‌های <span class="gt">الیار وب</span></h2><p class="sub">قیمت نهایی بسته به نیاز پروژه در محدوده هر پلن مشخص می‌شود.</p>
+<div class="finder" role="group" aria-label="پیشنهاد پلن"><span>هدف شما چیست؟</span>
+<button data-p="0">معرفی کسب‌وکار</button><button data-p="1">رشد و جذب مشتری</button><button data-p="2">فروش آنلاین</button><button data-p="3">پلتفرم اختصاصی</button></div>
+<div class="plans">
+<div class="plan" data-i="0"><h3>اقتصادی</h3><div class="price">۵ میلیون تومان<small>قیمت ثابت</small></div>
+<ul><li>سایت معرفی کسب‌وکار</li><li>طراحی واکنش‌گرا</li><li>فرم تماس</li><li>سئوی پایه</li></ul><button class="btn" data-add="0">افزودن به سبد</button></div>
+<div class="plan" data-i="1"><h3>رشد</h3><div class="price">۱۰ تا ۳۰ میلیون<small>تومان</small></div>
+<ul><li>طراحی اختصاصی</li><li>پنل مدیریت محتوا</li><li>وبلاگ و سئوی کامل</li><li>اتصال به شبکه‌های اجتماعی</li></ul><button class="btn" data-add="1">افزودن به سبد</button></div>
+<div class="plan hl" data-i="2"><span class="badge">پرطرفدار</span><h3>حرفه‌ای</h3><div class="price">۳۵ تا ۶۰ میلیون<small>تومان</small></div>
+<ul><li>فروشگاه آنلاین کامل</li><li>درگاه پرداخت</li><li>داشبورد و گزارش فروش</li><li>امنیت و سرعت پیشرفته</li></ul><button class="btn" data-add="2">افزودن به سبد</button></div>
+<div class="plan" data-i="3"><h3>پیشرفته</h3><div class="price">۷۰ تا ۱۵۰ میلیون<small>تومان</small></div>
+<ul><li>پلتفرم و نرم‌افزار اختصاصی</li><li>پنل کاربری و سطح دسترسی</li><li>اتصال به سیستم‌های دیگر</li><li>پشتیبانی اولویت‌دار</li></ul><button class="btn" data-add="3">افزودن به سبد</button></div>
+</div></div></section>
+
+<section id="process"><div class="wrap">
+<h2>مراحل کار</h2><p class="sub">از اولین پیام تا راه‌اندازی، مسیر روشن است.</p>
+<div class="grid steps">
+<div class="card"><h3>مشاوره</h3><p>نیاز و بودجه شما را می‌شنویم و پلن مناسب را پیشنهاد می‌دهیم.</p></div>
+<div class="card"><h3>طراحی</h3><p>نمونه ظاهر سایت را می‌بینید و نظر می‌دهید.</p></div>
+<div class="card"><h3>برنامه‌نویسی</h3><p>سایت ساخته، تست و روی موبایل و دسکتاپ بررسی می‌شود.</p></div>
+<div class="card"><h3>تحویل و پشتیبانی</h3><p>راه‌اندازی می‌شود و بعد از آن هم کنار شما هستیم.</p></div>
+</div></div></section>
+
+<section id="faq" style="padding-top:0"><div class="wrap" style="max-width:780px">
+<h2>سوالات پرتکرار</h2><p class="sub">پاسخ چند سوال رایج.</p>
+<details><summary>قیمت نهایی چطور مشخص می‌شود؟</summary><p>بعد از مشاوره، بر اساس تعداد صفحه‌ها و امکانات، قیمت دقیق را داخل محدوده پلن اعلام می‌کنیم.</p></details>
+<details><summary>سایت روی موبایل هم خوب نشان داده می‌شود؟</summary><p>بله، همه سایت‌ها واکنش‌گرا هستند و روی موبایل، تبلت و کامپیوتر درست نمایش داده می‌شوند.</p></details>
+<details><summary>بعد از تحویل پشتیبانی دارید؟</summary><p>بله، مشکلات و تغییرات کوچک بعد از تحویل پیگیری می‌شود.</p></details>
+</div></section>
+
+<section id="contact" class="contact-sec"><div class="wrap">
+<h2>همین حالا شروع کنیم</h2><p class="sub">برای مشاوره رایگان و انتخاب پلن پیام بدهید.</p>
+<div class="contact">
+<a href="https://instagram.com/elyarweb" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24"><path d="M7 2h10a5 5 0 015 5v10a5 5 0 01-5 5H7a5 5 0 01-5-5V7a5 5 0 015-5zm0 2a3 3 0 00-3 3v10a3 3 0 003 3h10a3 3 0 003-3V7a3 3 0 00-3-3H7zm5 3.5A4.5 4.5 0 1112 16.5 4.5 4.5 0 0112 7.5zm0 2A2.5 2.5 0 1012 14.5 2.5 2.5 0 0012 9.5zM17.5 6a1 1 0 110 2 1 1 0 010-2z"/></svg></span><div><small>اینستاگرام</small><b>@elyarweb</b></div></a>
+<a href="https://t.me/elyarweb" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24"><path d="M21.5 3.5L2.8 10.7c-.9.4-.9 1.1-.2 1.3l4.8 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.4l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.700-.8l3.100-14.700c.3-1.200-.5-1.800-1.500-1.400zM8.300 13l9.600-6c.4-.3.9-.1.5.2l-7.900 7.100-.3 3.300L8.300 13z"/></svg></span><div><small>تلگرام</small><b>@elyarweb</b></div></a>
+<a href="tel:+989052390319"><span class="ic"><svg viewBox="0 0 24 24"><path d="M6.600 10.800c1.400 2.800 3.800 5.100 6.600 6.600l2.200-2.200c.3-.3.700-.4 1-.2 1.100.4 2.300.6 3.600.6.600 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.600 21 3 13.400 3 4c0-.6.4-1 1-1h3.500c.6 0 1 .4 1 1 0 1.300.2 2.500.6 3.600.1.300 0 .7-.2 1l-2.300 2.200z"/></svg></span><div><small>تلفن</small><b>0905 239 0319</b></div></a>
+</div></div></section>
+</main>
+<footer>© الیار وب، همه حقوق محفوظ است <span class="fl">· <a href="#admin" id="admLink">ورود مدیر</a></span></footer>
+
+<div class="ov" id="ovc"><div class="pn" role="dialog" aria-label="سبد خرید"><h3><span id="ct">سبد خرید</span><button class="x" data-close aria-label="بستن">×</button></h3><div id="cb"></div></div></div>
+<div class="ov" id="ova"><div class="pn wide" role="dialog" aria-label="پنل مدیریت"><h3><span>پنل مدیریت سفارش‌ها</span><button class="x" data-close aria-label="بستن">×</button></h3><div id="ab"></div></div></div>
+<script>
+(function(){
+var PL=[{n:"اقتصادی",a:5,b:5},{n:"رشد",a:10,b:30},{n:"حرفه‌ای",a:35,b:60},{n:"پیشرفته",a:70,b:150}];
+var ST=["جدید","در حال انجام","انجام‌شده","لغو شده"];
+var TG="elyarweb",cart=[],DB=null,CAN=false,unsub=null;
+var $=function(i){return document.getElementById(i)};
+function fa(n){return String(n).replace(/\d/g,function(d){return "۰۱۲۳۴۵۶۷۸۹"[d]})}
+function rng(a,b){return a===b?fa(a)+" میلیون":fa(a)+" تا "+fa(b)+" میلیون"}
+function tot(){var a=0,b=0;cart.forEach(function(i){a+=PL[i].a;b+=PL[i].b});return[a,b]}
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+try{var sv=JSON.parse(localStorage.getItem("ew_cart")||"[]");if(Array.isArray(sv))cart=sv.filter(function(i){return PL[i]})}catch(e){}
+function save(){try{localStorage.setItem("ew_cart",JSON.stringify(cart))}catch(e){}$("cnt").textContent=fa(cart.length)}
+function openO(id){$(id).classList.add("open")}
+function closeAll(){["ovc","ova"].forEach(function(i){$(i).classList.remove("open")});if(unsub){unsub();unsub=null}}
+document.querySelectorAll("[data-close]").forEach(function(b){b.onclick=closeAll});
+document.querySelectorAll(".ov").forEach(function(o){o.addEventListener("click",function(e){if(e.target===o)closeAll()})});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closeAll()});
+document.querySelectorAll("[data-add]").forEach(function(b){b.onclick=function(){var i=+b.dataset.add;if(cart.indexOf(i)<0)cart.push(i);save();showCart()}});
+$("cartBtn").onclick=showCart;save();
+function showCart(){
+$("ct").textContent="سبد خرید";var b=$("cb");b.textContent="";openO("ovc");
+if(!cart.length){b.appendChild(el("div","empty","سبد خرید خالی است. یک پلن انتخاب کنید."));return}
+cart.forEach(function(i){var r=el("div","it"),d=el("div");d.appendChild(el("b","","پلن "+PL[i].n));d.appendChild(el("small","",rng(PL[i].a,PL[i].b)+" تومان"));
+var x=el("button","lnk","حذف");x.onclick=function(){cart.splice(cart.indexOf(i),1);save();showCart()};r.appendChild(d);r.appendChild(x);b.appendChild(r)});
+var t=tot(),tr=el("div","tot");tr.appendChild(el("span","","مجموع تقریبی"));tr.appendChild(el("span","gt",rng(t[0],t[1])+" تومان"));b.appendChild(tr);
+b.appendChild(el("div","note","قیمت نهایی بعد از مشاوره و بر اساس نیاز پروژه شما تعیین می‌شود."));
+var f=[["nm","نام و نام خانوادگی","input"],["ph","شماره تماس","input"],["ds","توضیح پروژه (اختیاری)","textarea"]];
+f.forEach(function(x){var l=el("label","fld",x[1]),i=el(x[2]);i.id=x[0];if(x[0]==="ph"){i.type="tel";i.inputMode="tel";i.dir="ltr"}if(x[2]==="textarea")i.rows=3;l.appendChild(i);b.appendChild(l)});
+var g=el("button","btn w","ثبت سفارش");g.onclick=submit;b.appendChild(g)}
+function mk(o){var p=o.items.map(function(i){return"پلن "+PL[i].n}).join("، ");
+return"سفارش جدید الیار وب\nکد: "+o.id+"\nنام: "+o.name+"\nتلفن: "+o.phone+"\nپلن: "+p+"\nمجموع تقریبی: "+rng(o.a,o.b)+" تومان"+(o.desc?"\nتوضیحات: "+o.desc:"")}
+function submit(){
+var nm=$("nm").value.trim(),ph=$("ph").value.trim().replace(/[\s-]/g,"");
+if(nm.length<2){$("nm").focus();return}
+if(!/^(\+98|0098|0)?9\d{9}$/.test(ph)){$("ph").focus();$("ph").style.borderColor="#e5484d";return}
+var t=tot(),o={id:"EW-"+Date.now().toString(36).slice(-5).toUpperCase(),name:nm,phone:ph,desc:$("ds").value.trim(),items:cart.slice(),a:t[0],b:t[1],status:0,at:Date.now()};
+var text=mk(o),b=$("cb");b.textContent="";$("ct").textContent="سفارش ثبت شد";
+var done=function(saved){
+b.appendChild(el("div","ok","✅"));b.appendChild(el("p","","کد سفارش شما: "+o.id));
+b.appendChild(el("div","note",saved?"سفارش شما در پنل ما ذخیره شد. برای پیگیری سریع‌تر می‌توانید آن را در تلگرام هم بفرستید.":"برای نهایی شدن، متن سفارش را در تلگرام بفرستید یا تماس بگیرید. ما در اسرع وقت پاسخ می‌دهیم."));
+var a=el("a","btn w","ارسال سفارش در تلگرام");a.href="https://t.me/"+TG+"?text="+encodeURIComponent(text);a.target="_blank";a.rel="noopener";b.appendChild(a);
+var c=el("button","btn ghost w","کپی متن سفارش");c.style.marginTop="10px";c.onclick=function(){try{navigator.clipboard.writeText(text);c.textContent="کپی شد"}catch(e){c.textContent="کپی نشد"}};b.appendChild(c);
+var p=el("a","btn ghost w","تماس: 0905 239 0319");p.href="tel:+989052390319";p.style.marginTop="10px";b.appendChild(p);
+cart=[];save()};
+if(DB){DB.collection("orders").doc(o.id).set(o).then(function(){done(true)},function(){done(false)})}else done(false)}
+/* admin */
+function stat(){return $("ab")}
+function showAdmin(){
+openO("ova");var b=$("ab");b.textContent="";
+if(!CAN){b.appendChild(el("div","empty","این بخش فقط برای مدیر سایت است. برای دیدن سفارش‌ها با حساب Claude مدیر وارد شوید."));return}
+var add=el("button","btn","+ ثبت سفارش دستی (تلگرام یا تلفن)");add.onclick=manual;b.appendChild(add);
+var list=el("div","");list.style.marginTop="16px";b.appendChild(list);
+list.appendChild(el("div","empty","در حال بارگذاری..."));
+var tm=setTimeout(function(){list.textContent="";list.appendChild(el("div","empty","بارگذاری نشد. دوباره تلاش کنید."))},10000);
+unsub=DB.collection("orders").orderBy("at","desc").onSnapshot(function(sn){clearTimeout(tm);list.textContent="";
+var ds=sn.docs||[];if(!ds.length){list.appendChild(el("div","empty","هنوز سفارشی ثبت نشده است."));return}
+ds.forEach(function(d){var o=d.data();if(!o)return;var c=el("div","od"),h=el("div","h");
+h.appendChild(el("span","",o.id+" · "+o.name));h.appendChild(el("span","",new Date(o.at).toLocaleString("fa-IR")));c.appendChild(h);
+c.appendChild(el("div","","تلفن: "+o.phone));
+c.appendChild(el("div","","پلن: "+(o.items||[]).map(function(i){return PL[i]?PL[i].n:"?"}).join("، ")+" ("+rng(o.a,o.b)+" تومان)"));
+if(o.desc)c.appendChild(el("div","",o.desc));
+var ac=el("div","ac"),se=el("select");ST.forEach(function(x,i){var op=el("option","",x);op.value=i;se.appendChild(op)});se.value=o.status||0;
+se.onchange=function(){DB.collection("orders").doc(o.id).update({status:+se.value})};
+var tl=el("a","lnk","تماس");tl.href="tel:"+o.phone;var dl=el("button","lnk","حذف");
+dl.onclick=function(){if(dl.dataset.s){DB.collection("orders").doc(o.id).delete()}else{dl.dataset.s=1;dl.textContent="مطمئنی؟ دوباره بزن"}};
+ac.appendChild(se);ac.appendChild(tl);ac.appendChild(dl);c.appendChild(ac);list.appendChild(c)})},function(){clearTimeout(tm);list.textContent="";list.appendChild(el("div","empty","خطا در خواندن سفارش‌ها."))})}
+function manual(){
+var b=$("ab");if(unsub){unsub();unsub=null}b.textContent="";
+var F={};[["name","نام"],["phone","تلفن"],["desc","توضیحات"]].forEach(function(x){var l=el("label","fld",x[1]),i=el("input");F[x[0]]=i;l.appendChild(i);b.appendChild(l)});
+var l=el("label","fld","پلن"),se=el("select");PL.forEach(function(p,i){var o=el("option","",p.n);o.value=i;se.appendChild(o)});l.appendChild(se);b.appendChild(l);
+var g=el("button","btn w","ذخیره");g.onclick=function(){var i=+se.value,o={id:"EW-"+Date.now().toString(36).slice(-5).toUpperCase(),name:F.name.value.trim()||"بدون نام",phone:F.phone.value.trim(),desc:F.desc.value.trim(),items:[i],a:PL[i].a,b:PL[i].b,status:0,at:Date.now()};
+DB.collection("orders").doc(o.id).set(o).then(showAdmin,function(){alert("ذخیره نشد")})};b.appendChild(g);
+var c=el("button","lnk","بازگشت");c.onclick=showAdmin;b.appendChild(c)}
+$("admLink").onclick=function(e){e.preventDefault();showAdmin()};
+if(location.hash==="#admin")setTimeout(showAdmin,1200);
+try{if(window.claude&&claude.use){
+claude.use("user").then(function(u){if(u)return u.canEdit().then(function(v){CAN=!!v})}).catch(function(){});
+claude.use("db").then(function(d){DB=d}).catch(function(){})}}catch(e){}
+})();
+</script>
+</body>
+</html>
