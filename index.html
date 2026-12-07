@@ -263,22 +263,20 @@ import {
   getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged
 } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
 
-/* ⬇⬇⬇⬇⬇⬇⬇⬇⬇⬇⬇⬇⬇⬇⬇⬇⬇⬇⬇⬇⬇⬇⬇⬇⬇⬇⬇⬇⬇⬇⬇⬇⬇⬇⬇⬇
-   ⚠️ فقط این بخش را باید تغییر دهید (کدهای فایربیس خودتان)
-   ⬇⬇⬇⬇⬇⬇⬇⬇⬇⬇⬇⬇⬇⬇⬇⬇⬇⬇⬇⬇⬇⬇⬇⬇⬇⬇⬇⬇⬇⬇⬇⬇⬇⬇⬇⬇ */
+/* تنظیمات فایربیس پروژه elyar-web */
 const firebaseConfig = {
-  apiKey: "اینجا-apiKey-خودت",
-  authDomain: "fee-boutique.firebaseapp.com",
-  projectId: "fee-boutique",
-  storageBucket: "fee-boutique.appspot.com",
-  messagingSenderId: "اینجا-messagingSenderId",
-  appId: "اینجا-appId"
+  apiKey: "AIzaSyC9C-wlKu-BEDtF27Fwod6n94Ppsxs6b58",
+  authDomain: "elyar-web.firebaseapp.com",
+  projectId: "elyar-web",
+  storageBucket: "elyar-web.firebasestorage.app",
+  messagingSenderId: "207696355687",
+  appId: "1:207696355687:web:66797fd5451c6b04374fc2",
+  measurementId: "G-5GWGD1DE34"
 };
-/* ⬆⬆⬆⬆⬆⬆⬆⬆⬆⬆⬆⬆⬆⬆⬆⬆⬆⬆⬆⬆⬆⬆⬆⬆⬆⬆⬆⬆⬆⬆⬆⬆⬆⬆⬆⬆ */
 
 const ADMIN_EMAIL = "amyrnzhadalyar@gmail.com"; // ایمیل ادمین شما
 const CARD_NUMBER = "6219861459404280"; // شماره کارت شما
-const CARD_HOLDER = "الیار وب"; // نام صاحب کارت (در صورت نیاز تغییر دهید)
+const CARD_HOLDER = "الیار امیرنژاد"; // نام صاحب کارت
 const TG_USER     = "elyarweb";
 
 const app  = initializeApp(firebaseConfig);
@@ -511,7 +509,7 @@ async function submit(btn){
         ? "سفارش ثبت شد و رسید در پنل مدیر ذخیره شد. به‌زودی بررسی می‌شود."
         : "برای نهایی شدن، متن سفارش را در تلگرام بفرستید یا تماس بگیرید."
     ));
-    
+
     if (receiptData) {
       const wrap = el("div"); wrap.style.marginTop = "10px";
       const img = el("img");
@@ -524,7 +522,7 @@ async function submit(btn){
     const a = el("a","btn w","ارسال به تلگرام");
     a.href = "https://t.me/" + TG_USER + "?text=" + encodeURIComponent(text);
     a.target = "_blank"; a.rel = "noopener"; a.style.marginTop = "10px"; b.appendChild(a);
-    
+
     const p = el("a","btn ghost w","تماس: 0905 239 0319");
     p.href = "tel:+989052390319"; p.style.marginTop = "10px"; b.appendChild(p);
 
@@ -653,9 +651,9 @@ function renderOrder(parent, id, o){
     const img = el("img");
     img.src = o.receipt_url;
     img.style.cssText = "max-width:140px;border-radius:10px;border:1px solid var(--line);cursor:pointer;display:block;margin-top:6px;";
-    img.onclick = () => { 
-      const w = window.open(""); 
-      w.document.write('<img src="'+o.receipt_url+'" style="max-width:100%; display:block; margin:auto;">'); 
+    img.onclick = () => {
+      const w = window.open("");
+      w.document.write('<img src="'+o.receipt_url+'" style="max-width:100%; display:block; margin:auto;">');
     };
     rw.appendChild(img); c.appendChild(rw);
   } else {
@@ -738,4 +736,4 @@ rn();
 })();
 </script>
 </body>
-  </html>
+</html>
